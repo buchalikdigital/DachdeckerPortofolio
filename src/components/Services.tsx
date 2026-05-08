@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 
 const services = [
   {
+    img: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=500&q=80",
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10">
         <path d="M4 28L20 8L36 28H4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -17,6 +18,7 @@ const services = [
     tag: "Ab 80 €/m²",
   },
   {
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80",
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10">
         <rect x="4" y="18" width="32" height="14" rx="2" stroke="currentColor" strokeWidth="1.8" />
@@ -30,6 +32,7 @@ const services = [
     tag: "Ab 65 €/m²",
   },
   {
+    img: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=500&q=80",
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10">
         <path d="M8 32C8 32 12 16 20 12C28 8 34 20 34 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -43,6 +46,7 @@ const services = [
     tag: "Premium",
   },
   {
+    img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=500&q=80",
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10">
         <rect x="4" y="20" width="32" height="12" rx="2" stroke="currentColor" strokeWidth="1.8" />
@@ -56,6 +60,7 @@ const services = [
     tag: "Nachhaltig",
   },
   {
+    img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=500&q=80",
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10">
         <path d="M8 32V16L20 8L32 16V32H8Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -70,6 +75,7 @@ const services = [
     tag: "Garantiert",
   },
   {
+    img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=500&q=80",
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10">
         <rect x="12" y="10" width="16" height="14" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
@@ -91,6 +97,7 @@ function ServiceCard({
 }: {
   service: (typeof services)[0];
   index: number;
+  img?: string;
 }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
@@ -118,8 +125,21 @@ function ServiceCard({
         transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
         transition: "transform 0.15s ease",
       }}
-      className="group relative bg-slate-900 rounded-2xl p-7 border border-white/5 hover:border-copper-500/30 cursor-default hover:shadow-2xl hover:shadow-copper-500/10 transition-shadow duration-300"
+      className="group relative bg-slate-900 rounded-2xl overflow-hidden border border-white/5 hover:border-copper-500/30 cursor-default hover:shadow-2xl hover:shadow-copper-500/10 transition-shadow duration-300"
     >
+      {/* Service image */}
+      {service.img && (
+        <div className="relative h-36 overflow-hidden">
+          <img
+            src={service.img}
+            alt={service.title}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/90" />
+        </div>
+      )}
+
       {/* Hover glow */}
       <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-copper-500/0 to-copper-500/0 group-hover:from-copper-500/5 group-hover:to-transparent transition-all duration-500" />
 
@@ -129,6 +149,7 @@ function ServiceCard({
         <div className="absolute top-0 right-0 h-px w-8 bg-gradient-to-l from-copper-500/60 to-transparent group-hover:w-full transition-all duration-500" />
       </div>
 
+      <div className="p-7">
       {/* Icon */}
       <div className="relative mb-6 text-copper-500 group-hover:text-copper-300 transition-colors duration-300 w-fit">
         <div className="absolute inset-0 bg-copper-500/10 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 scale-150" />
@@ -155,6 +176,7 @@ function ServiceCard({
           <path d="M1 7H13M7 1L13 7L7 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
+      </div>{/* end p-7 */}
     </motion.div>
   );
 }

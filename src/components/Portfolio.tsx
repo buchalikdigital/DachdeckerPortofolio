@@ -6,15 +6,15 @@ import { motion, useInView, AnimatePresence, LayoutGroup } from "framer-motion";
 type Category = "alle" | "steildach" | "flachdach" | "kupfer" | "begruenung";
 
 const projects = [
-  { id: 1, title: "Villa Sachsenhausen", sub: "Komplette Neueindeckung in Schiefer", cat: "steildach" as Category, year: "2024", size: "large" },
-  { id: 2, title: "Bürokomplex Westend", sub: "EPDM-Flachdachabdichtung, 2.800 m²", cat: "flachdach" as Category, year: "2024", size: "small" },
-  { id: 3, title: "Gründerzeitvilla Bornheim", sub: "Kupfereindeckung & historische Sanierung", cat: "kupfer" as Category, year: "2023", size: "small" },
-  { id: 4, title: "Hotel Taunus", sub: "Dachbegrünung extensiv, 1.400 m²", cat: "begruenung" as Category, year: "2023", size: "large" },
-  { id: 5, title: "Wohnanlage Rödelheim", sub: "Steildach-Sanierung, Ziegel-Neueindeckung", cat: "steildach" as Category, year: "2023", size: "small" },
-  { id: 6, title: "Stadthaus Nordend", sub: "Kupferspenglerarbeiten & Gauben", cat: "kupfer" as Category, year: "2022", size: "small" },
-  { id: 7, title: "Logistikzentrum Heddernheim", sub: "Bitumenabdichtung, Lichtbänder, 5.000 m²", cat: "flachdach" as Category, year: "2022", size: "large" },
-  { id: 8, title: "Kita Bockenheim", sub: "Intensive Dachbegrünung mit Spielbereich", cat: "begruenung" as Category, year: "2022", size: "small" },
-  { id: 9, title: "Penthouse Sachsenhausen", sub: "Flachdach mit Dachterrasse, EPDM", cat: "flachdach" as Category, year: "2021", size: "small" },
+  { id: 1, title: "Villa Sachsenhausen", sub: "Komplette Neueindeckung in Schiefer", cat: "steildach" as Category, year: "2024", size: "large", img: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=900&q=80" },
+  { id: 2, title: "Bürokomplex Westend", sub: "EPDM-Flachdachabdichtung, 2.800 m²", cat: "flachdach" as Category, year: "2024", size: "small", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" },
+  { id: 3, title: "Gründerzeitvilla Bornheim", sub: "Kupfereindeckung & historische Sanierung", cat: "kupfer" as Category, year: "2023", size: "small", img: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=600&q=80" },
+  { id: 4, title: "Hotel Taunus", sub: "Dachbegrünung extensiv, 1.400 m²", cat: "begruenung" as Category, year: "2023", size: "large", img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80" },
+  { id: 5, title: "Wohnanlage Rödelheim", sub: "Steildach-Sanierung, Ziegel-Neueindeckung", cat: "steildach" as Category, year: "2023", size: "small", img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80" },
+  { id: 6, title: "Stadthaus Nordend", sub: "Kupferspenglerarbeiten & Gauben", cat: "kupfer" as Category, year: "2022", size: "small", img: "https://images.unsplash.com/photo-1513694203232-719a280e0f45?auto=format&fit=crop&w=600&q=80" },
+  { id: 7, title: "Logistikzentrum Heddernheim", sub: "Bitumenabdichtung, Lichtbänder, 5.000 m²", cat: "flachdach" as Category, year: "2022", size: "large", img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" },
+  { id: 8, title: "Kita Bockenheim", sub: "Intensive Dachbegrünung mit Spielbereich", cat: "begruenung" as Category, year: "2022", size: "small", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" },
+  { id: 9, title: "Penthouse Sachsenhausen", sub: "Flachdach mit Dachterrasse, EPDM", cat: "flachdach" as Category, year: "2021", size: "small", img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=600&q=80" },
 ];
 
 const filters: { key: Category; label: string }[] = [
@@ -56,25 +56,26 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Background gradient (simulating image) */}
+      {/* Background image */}
       <div
-        className={`absolute inset-0 bg-gradient-to-br ${catGradients[project.cat]} transition-transform duration-500 ${
-          hovered ? "scale-110" : "scale-100"
-        }`}
-      />
-
-      {/* Pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-10"
+        className={`absolute inset-0 transition-transform duration-700 ${hovered ? "scale-110" : "scale-100"}`}
         style={{
-          backgroundImage: `repeating-linear-gradient(
-            45deg,
-            transparent,
-            transparent 10px,
-            rgba(255,255,255,0.05) 10px,
-            rgba(255,255,255,0.05) 20px
-          )`,
+          backgroundImage: `url(${project.img})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
+      />
+      {/* Dark gradient overlay for readability */}
+      <div
+        className={`absolute inset-0 transition-opacity duration-300`}
+        style={{
+          background: `linear-gradient(to top, rgba(10,12,14,0.92) 0%, rgba(10,12,14,0.55) 50%, rgba(10,12,14,0.25) 100%)`,
+        }}
+      />
+      {/* Subtle category colour tint */}
+      <div
+        className="absolute inset-0 opacity-20"
+        style={{ background: `linear-gradient(135deg, ${catColors[project.cat]}40, transparent 60%)` }}
       />
 
       {/* Copper accent line */}
