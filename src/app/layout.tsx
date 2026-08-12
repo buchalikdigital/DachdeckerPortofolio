@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   description:
     "Seit 1987 steht KRONENDACH für höchste Qualität im Dachdeckerhandwerk. Flachdach, Steildach, Kupfereindeckung und Dachbegrünung in Frankfurt und Umgebung.",
   keywords: "Dachdecker Frankfurt, Dachdeckermeister, Flachdach, Steildach, Kupferdach, Dachbegrünung, KRONENDACH",
+  // Fiktives Demo-Projekt — bewusst von der Indexierung ausgeschlossen.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
